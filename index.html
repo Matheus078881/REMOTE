@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>REMOTE iOS — Controle Premium</title>
+    <style>
+        :root {
+            --bg-dark: #050505;
+            --glass: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --neon-green: #00FFAA;
+            --neon-blue: #00AAFF;
+            --neon-red: #FF3333;
+            --neon-yellow: #FFAA00;
+            --text-main: #FFFFFF;
+            --text-muted: #A0A0A0;
+            --font-main: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Background Effects */
+        .bg-orb {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(100px);
+            z-index: -1;
+            opacity: 0.5;
+            animation: float 20s infinite ease-in-out;
+        }
+        .orb-1 { width: 400px; height: 400px; background: var(--neon-green); top: -100px; left: -100px; }
+        .orb-2 { width: 300px; height: 300px; background: var(--neon-blue); bottom: -50px; right: -50px; animation-delay: -10s; }
+
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(50px, 50px); }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(10px);
+            background: rgba(5, 5, 5, 0.7);
+            border-bottom: 1px solid var(--glass-border);
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 2px;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--neon-green); }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #fff, #888);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 40px;
+        }
+
+        .cta-button {
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #000;
+            background: linear-gradient(90deg, var(--neon-green), var(--neon-blue));
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 0 20px rgba(0, 255, 170, 0.4);
+        }
+        .cta-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 40px rgba(0, 255, 170, 0.6);
+        }
+
+        /* Glass Card */
+        .glass-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 20px;
+            transition: transform 0.3s;
+        }
+        .glass-card:hover { transform: translateY(-5px); border-color: var(--neon-green); }
+
+        /* Sections */
+        section { padding: 80px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 700;
+        }
+
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        /* Demo Interface (Interactive) */
+        .demo-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.3);
+            padding: 15px 20px;
+            border-radius: 15px;
+            width: 100%;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 60px;
+            height: 34px;
+        }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: #333;
+            transition: .4s;
+            border-radius: 34px;
+        }
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 26px;
+            width: 26px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+        input:checked + .slider { background-color: var(--neon-green); }
+        input:checked + .slider:before { transform: translateX(26px); }
+
+        /* 3D Box Visualization */
+        .box-visualizer {
+            perspective: 1000px;
+            width: 100px;
+            height: 100px;
+            position: relative;
+            margin: 20px auto;
+        }
+        .cube {
+            width: 100%;
+            height: 100%;
+            position: absolute;
+            transform-style: preserve-3d;
+            animation: spin 10s infinite linear;
+        }
+        .face {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border: 2px solid var(--neon-green);
+            background: rgba(0, 255, 170, 0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 10px;
+            color: var(--neon-green);
+        }
+        .front  { transform: translateZ(50px); }
+        .back   { transform: rotateY(180deg) translateZ(50px); }
+        .right  { transform: rotateY(90deg) translateZ(50px); }
+        .left   { transform: rotateY(-90deg) translateZ(50px); }
+        .top    { transform: rotateX(90deg) translateZ(50px); }
+        .bottom { transform: rotateX(-90deg) translateZ(50px); }
+
+        @keyframes spin { 
+            0% { transform: rotateX(0deg) rotateY(0deg); } 
+            100% { transform: rotateX(360deg) rotateY(360deg); } 
+        }
+
+        /* Connection Status */
+        .status-indicator {
+            display: inline-block;
+            width: 10px;
+            height: 10px;
+            background-color: var(--neon-green);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--neon-green);
+            margin-right: 10px;
+            animation: pulse 2s infinite;
+        }
+        @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.5; } 100% { opacity: 1; } }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 40px;
+            border-top: 1px solid var(--glass-border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Background Orbs -->
+    <div class="bg-orb orb-1"></div>
+    <div class="bg-orb orb-2"></div>
+
+    <!-- Navigation -->
+    <nav>
+        <div class="logo">REMOTE iOS</div>
+        <div class="nav-links">
+            <a href="#features">Funcionalidades</a>
+            <a href="#demo">Demonstração</a>
+            <a href="#download">Download</a>
+            <a href="#support">Suporte</a>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <header class="hero">
+        <h1>Controle Total.<br>Estilo Premium.</h1>
+        <p>Sincronize seu iPhone com seu Android. Visualize ESPs em tempo real, personalize a interface e domine a experiência com design Glassmorphism futurista.</p>
+        <button class="cta-button" onclick="document.getElementById('download').scrollIntoView({behavior: 'smooth'})">Baixar Agora</button>
+    </header>
+
+    <!-- Features -->
+    <section id="features">
+        <h2 class="section-title">Funcionalidades Principais</h2>
+        <div class="grid">
+            <div class="glass-card">
+                <h3>📱 Pareamento Instantâneo</h3>
+                <p>Conecte seu iPhone ao Android via QR Code ou código numérico. Comunicação segura e criptografada em tempo real.</p>
+            </div>
+            <div class="glass-card">
+                <h3>👁️ Sistema ESP Avançado</h3>
+                <p>Ative Box 2D, Box 3D, Health ESP e Skeleton ESP. Personalize cores, transparência e espessura dos contornos.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🎨 Interface Glassmorphism</h3>
+                <p>Design escuro com detalhes neon e efeito de vidro fosco. Menu flutuante arrastável e animações suaves.</p>
+            </div>
+            <div class="glass-card">
+                <h3>🌍 Seleção de Regiões</h3>
+                <p>Modelo 3D interativo para destacar regiões corporais (Cabeça, Peito, Pescoço) com mira assistida em simulador.</p>
+            </div>
+            <div class="glass-card">
+                <h3>📊 Caixa Dinâmica de Vida</h3>
+                <p>A caixa 3D muda de cor automaticamente conforme a vida do personagem: Verde (Alta), Amarela (Média), Vermelha (Baixa).</p>
+            </div>
+            <div class="glass-card">
+                <h3>🔐 Segurança Total</h3>
+                <p>Autenticação JWT, tráfego criptografado e proteção de dados. Certificado Apple válido para instalação legítima.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Demo -->
+    <section id="demo">
+        <h2 class="section-title">Demonstração ao Vivo</h2>
+        <div class="glass-card demo-container">
+            <div style="display: flex; align-items: center; margin-bottom: 20px;">
+                <div class="status-indicator"></div>
+                <span>Conectado ao Android (Simulação)</span>
+            </div>
+
+            <div class="toggle-row">
+                <span>ESP Box 2D</span>
+                <label class="switch">
+                    <input type="checkbox" id="esp2d" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span>ESP Box 3D</span>
+                <label class="switch">
+                    <input type="checkbox" id="esp3d" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="toggle-row">
+                <span>Health ESP (Dinâmico)</span>
+                <label class="switch">
+                    <input type="checkbox" id="healthEsp" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="box-visualizer" id="boxVis">
+                <div class="cube" id="cube">
+                    <div class="face front">FRONT</div>
+                    <div class="face back">BACK</div>
+                    <div class="face right">RIGHT</div>
+                    <div class="face left">LEFT</div>
+                    <div class="face top">TOP</div>
+                    <div class="face bottom">BOTTOM</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; width: 100%;">
+                <label for="healthSlider">Simular Vida: <span id="healthVal">100%</span></label>
+                <input type="range" id="healthSlider" min="0" max="100" value="100" style="width: 100%; accent-color: var(--neon-green);">
+            </div>
+        </div>
+    </section>
+
+    <!-- Download / Activation -->
+    <section id="download">
+        <h2 class="section-title">Ativação e Download</h2>
+        <div class="glass-card" style="text-align: center;">
+            <h3>Acesso Premium</h3>
+            <p style="margin: 20px 0;">Insira seu código de ativação para gerar o link de download assinado.</p>
+            <div style="display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <input type="text" id="activationCode" placeholder="EX: REMOTE-2024-PRO" style="padding: 15px; border-radius: 10px; border: 1px solid var(--
